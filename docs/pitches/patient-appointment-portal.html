@@ -1,0 +1,603 @@
+<title>Patient Appointment Portal — Shape Up Pitch</title>
+<style>
+  :root {
+    --ink: #1C2333;
+    --ink-secondary: #4A5568;
+    --paper: #F6F7F9;
+    --card: #FFFFFF;
+    --accent: #2D7D6F;
+    --accent-muted: #E8F2F0;
+    --border: #D4D8E0;
+
+    --font-display: 'Palatino Linotype', Palatino, Georgia, serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+
+    --text-xs: 0.72rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-3xl: 2.25rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #EEF0F4;
+      --ink-secondary: #8A97AA;
+      --paper: #141920;
+      --card: #1E2635;
+      --accent: #4DADA0;
+      --accent-muted: #192C2A;
+      --border: #2A3444;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #EEF0F4;
+    --ink-secondary: #8A97AA;
+    --paper: #141920;
+    --card: #1E2635;
+    --accent: #4DADA0;
+    --accent-muted: #192C2A;
+    --border: #2A3444;
+  }
+
+  :root[data-theme="light"] {
+    --ink: #1C2333;
+    --ink-secondary: #4A5568;
+    --paper: #F6F7F9;
+    --card: #FFFFFF;
+    --accent: #2D7D6F;
+    --accent-muted: #E8F2F0;
+    --border: #D4D8E0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 3rem 1.25rem 7rem;
+  }
+
+  .doc {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3.5rem;
+  }
+
+  .doc-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    margin-bottom: 0.9rem;
+  }
+
+  .doc-title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: normal;
+    line-height: 1.18;
+    text-wrap: balance;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  .doc-meta-item {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .doc-meta-item strong {
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 0.35em;
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 3.75rem;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: normal;
+    color: var(--ink);
+    margin-bottom: 1.1rem;
+    text-wrap: balance;
+    line-height: 1.3;
+  }
+
+  .section-body {
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+
+  .section-body p + p {
+    margin-top: 0.9em;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--ink);
+    background: var(--accent-muted);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+
+  /* ── Bug callout ── */
+  .bug-callout {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--accent-muted);
+    border-left: 2px solid var(--accent);
+  }
+
+  .bug-callout p {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .bug-callout strong {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Appetite tiers ── */
+  .appetite-intro {
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+    max-width: 62ch;
+    margin-bottom: 1.75rem;
+  }
+
+  .appetite-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .appetite-tier {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    background: var(--card);
+  }
+
+  @media (max-width: 540px) {
+    .appetite-tier { grid-template-columns: 1fr; }
+  }
+
+  .appetite-tier-meta {
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid var(--border);
+  }
+
+  @media (max-width: 540px) {
+    .appetite-tier-meta {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+  }
+
+  .appetite-duration {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    margin-bottom: 0.25rem;
+  }
+
+  .appetite-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: normal;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .appetite-tier-items {
+    padding: 1.5rem;
+  }
+
+  .appetite-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .appetite-list li {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .appetite-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+    font-family: var(--font-mono);
+  }
+
+  .appetite-list li.additive {
+    color: var(--accent);
+  }
+
+  .appetite-list li.additive::before {
+    content: '+';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── Solution elements ── */
+  .solution-elements {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .element {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .element:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .element-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    padding-top: 0.22em;
+    letter-spacing: 0.04em;
+  }
+
+  .element-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .element-desc {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    max-width: 58ch;
+  }
+
+  .element-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.1em 0.5em;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Rabbit holes & No-gos ── */
+  .pitch-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.25rem;
+  }
+
+  .pitch-list li {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    padding: 1.1rem 0 1.1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .pitch-list li:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .pitch-list li::before {
+    position: absolute;
+    left: 0.25rem;
+    top: 1.15rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+  }
+
+  .pitch-list--warn li::before {
+    content: '▲';
+    font-size: 0.6rem;
+    top: 1.3rem;
+  }
+
+  .pitch-list--nogo li::before {
+    content: '✕';
+    font-size: 0.7rem;
+  }
+
+  .pitch-list li strong {
+    color: var(--ink);
+    display: block;
+    font-size: var(--text-sm);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="doc">
+  <header class="doc-header">
+    <p class="doc-eyebrow">Shape Up Pitch &middot; Bookwell</p>
+    <h1 class="doc-title">Patient Appointment Portal</h1>
+    <div class="doc-meta">
+      <span class="doc-meta-item"><strong>Author</strong> James MacWilliam</span>
+      <span class="doc-meta-item"><strong>Date</strong> August 2026</span>
+      <span class="doc-meta-item"><strong>Status</strong> Draft</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <p class="section-label">Problem</p>
+    <h2 class="section-heading">Patients have no authenticated home for their appointments</h2>
+    <div class="section-body">
+      <p>Patients currently navigate their appointments entirely through email. There is no single place to view appointment history, check status, or take action — each update requires hunting through an inbox. When a patient needs to cancel, they follow a UUID link embedded in an email, which amounts to security by obscurity: possession of the link is the only credential. In a healthcare context, this is not an acceptable long-term approach.</p>
+      <p>The current implementation also carries a correctness bug: both an <code>after_create</code> callback and an <code>after_save</code> status-change callback fire on appointment creation, generating a duplicate confirmation email for every new booking.</p>
+    </div>
+    <div class="bug-callout">
+      <p><strong>Existing bug</strong>The <code>after_save :notify_status_change</code> callback fires on create as well as update, triggering a second confirmation email alongside the intended <code>after_create :send_confirmation_email</code>. This must be resolved as part of any work in this area.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Appetite</p>
+    <h2 class="section-heading">Three tiers differentiated by the depth of scheduling capability</h2>
+    <p class="appetite-intro">The core portal and cancellation mechanics are a two-week commitment. Rescheduling — the natural companion to cancellation — unlocks at a larger appetite, with collision awareness as the step beyond that.</p>
+
+    <div class="appetite-tiers">
+      <div class="appetite-tier">
+        <div class="appetite-tier-meta">
+          <p class="appetite-duration">2 weeks</p>
+          <p class="appetite-name">Narrow</p>
+        </div>
+        <div class="appetite-tier-items">
+          <ul class="appetite-list">
+            <li>Magic link auth — no passwords</li>
+            <li>Portal: all appointments with status history in one view</li>
+            <li>Appointment detail leads with Reschedule (contacts practice); Cancel is secondary</li>
+            <li>Patient cancel: fixed policy — full refund beyond 48 h, deposit forfeit within</li>
+            <li>Practitioner cancel: always full refund</li>
+            <li>Record <code>cancelled_by</code> on every cancellation</li>
+            <li>Manual refund flagging — no Stripe automation</li>
+            <li>Fix duplicate confirmation email bug</li>
+            <li>UUID slug links in existing emails continue to resolve</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="appetite-tier">
+        <div class="appetite-tier-meta">
+          <p class="appetite-duration">4 weeks</p>
+          <p class="appetite-name">Standard</p>
+        </div>
+        <div class="appetite-tier-items">
+          <ul class="appetite-list">
+            <li>Everything in Narrow</li>
+            <li class="additive">Practitioner sets availability windows for each appointment type</li>
+            <li class="additive">Patient proposes a new time from within those windows</li>
+            <li class="additive">Practitioner accepts or counter-proposes — loop continues until agreed</li>
+            <li class="additive">Both parties notified at each step of the proposal chain</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="appetite-tier">
+        <div class="appetite-tier-meta">
+          <p class="appetite-duration">6 weeks</p>
+          <p class="appetite-name">Fuller</p>
+        </div>
+        <div class="appetite-tier-items">
+          <ul class="appetite-list">
+            <li>Everything in Standard</li>
+            <li class="additive">Collision detection — proposed times are validated against existing booked appointments</li>
+            <li class="additive">Per-practice configurable cancellation policy: custom notice windows and penalty rules</li>
+            <li class="additive">Prepaid vs. pay-at-time distinction — different penalty logic per payment type</li>
+            <li class="additive">Richer appointment history with full status timeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Solution</p>
+    <h2 class="section-heading">An authenticated portal anchored by a sensible action hierarchy</h2>
+
+    <div class="solution-elements">
+      <div class="element">
+        <span class="element-num">01</span>
+        <div class="element-content">
+          <p class="element-title">Magic link authentication</p>
+          <p class="element-desc">Patients enter their email and receive a one-time signed link valid for 24 hours. No passwords, no account recovery flows. Appropriate for a context where patients visit infrequently and will not memorise credentials for their doctor's appointment portal.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">02</span>
+        <div class="element-content">
+          <p class="element-title">Patient portal</p>
+          <p class="element-desc">On login, the patient sees all their appointments — upcoming, past, and cancelled — in a single view with clear status indicators. This replaces email as the source of truth for appointment state.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">03</span>
+        <div class="element-content">
+          <p class="element-title">Action hierarchy on the appointment detail</p>
+          <p class="element-desc">The primary call to action is <strong>Reschedule</strong>. Most appointments are necessary — patients are more likely to need to move one than cancel it outright. Cancellation is accessible but secondary: one step deeper, behind a confirmation. This framing reduces accidental cancellations and surfaces the more recoverable outcome first.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">04</span>
+        <div class="element-content">
+          <p class="element-title">Cancellation with <code>cancelled_by</code></p>
+          <p class="element-desc">Every cancellation records who initiated it: <em>patient</em> or <em>practitioner</em>. Practitioner-initiated cancellations always result in a full refund, regardless of notice period. Patient-initiated cancellations apply the relevant notice window policy. Refunds are flagged for manual disbursement — no Stripe automation in this cycle.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">05</span>
+        <div class="element-content">
+          <p class="element-title">Proposal-based rescheduling</p>
+          <p class="element-tag">Standard &amp; Fuller</p>
+          <p class="element-desc">The practitioner defines availability windows per appointment type. When a patient requests to reschedule, they propose a time from within those windows. The practitioner accepts or proposes an alternative — the loop continues until both parties agree. Neither side can unilaterally set a time outside the defined windows. Both parties receive notifications at each step.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">06</span>
+        <div class="element-content">
+          <p class="element-title">Collision detection</p>
+          <p class="element-tag">Fuller only</p>
+          <p class="element-desc">Proposed reschedule times are validated against the practitioner's existing booked appointments before being presented to the patient. Times that would create a conflict are excluded from the selectable range automatically, preventing double-booking at the point of proposal rather than at acceptance.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">07</span>
+        <div class="element-content">
+          <p class="element-title">Backward-compatible UUID links</p>
+          <p class="element-desc">Existing UUID slug links embedded in confirmation emails continue to resolve, presenting a read-only appointment view without requiring portal authentication. They are not developed further as an auth strategy; the portal replaces them as the primary access path going forward.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">08</span>
+        <div class="element-content">
+          <p class="element-title">Duplicate notification fix</p>
+          <p class="element-desc">The <code>after_save</code> status-change callback is guarded against firing on record creation. Confirmation on create and status-change notifications on subsequent saves are cleanly separated. This fix ships regardless of appetite tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Rabbit Holes</p>
+    <h2 class="section-heading">Details that could expand the scope if left unguarded</h2>
+
+    <ul class="pitch-list pitch-list--warn">
+      <li>
+        <strong>Magic link edge cases</strong>
+        Token expiry, single-use enforcement, and delivery reliability each have depth. Scope strictly to a signed token with 24-hour expiry and single-use invalidation. No account recovery, no resend throttling beyond a basic rate limit.
+      </li>
+      <li>
+        <strong>Availability window configuration</strong>
+        Availability windows can grow complex quickly — recurring schedules, exceptions, per-appointment-type overrides. Scope to a simple weekly grid (e.g. Tuesday and Thursday 9am–5pm) with no exception handling in this cycle.
+      </li>
+      <li>
+        <strong>Per-practice policy configuration (Fuller appetite only)</strong>
+        Cancellation rules can grow into a full policy engine. Hold to two levers: one configurable notice window in hours and one of two penalty types — no penalty, or deposit forfeit. Nothing beyond that in this cycle.
+      </li>
+      <li>
+        <strong>UUID link authentication</strong>
+        Avoid building a flow that auto-authenticates a patient via their UUID link. Either show a read-only unauthenticated view — the current behaviour — or redirect to the magic link login prompt. Do not conflate the two access paths.
+      </li>
+      <li>
+        <strong>The <code>cancelled_by</code> actor list</strong>
+        Resist adding actors beyond <em>patient</em> and <em>practitioner</em> in this cycle. No "admin", no "system". Two values covers every meaningful case we have today.
+      </li>
+      <li>
+        <strong>Notification deduplication fix</strong>
+        The guard on <code>notify_status_change</code> must not silently suppress legitimate status-change emails in edge cases — for example, a practitioner manually updating status from the admin interface. Verify the fix covers all update paths before shipping.
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <p class="section-label">No-gos</p>
+    <h2 class="section-heading">Explicitly out of scope</h2>
+
+    <ul class="pitch-list pitch-list--nogo">
+      <li>
+        <strong>Automatic Stripe refund processing</strong>
+        Refund amounts are calculated and flagged; disbursement is performed manually by the practice. Payment automation is deferred to a future cycle.
+      </li>
+      <li>
+        <strong>Practitioner-facing portal</strong>
+        Managing cancellations and schedules from the practitioner side — beyond recording <code>cancelled_by</code> and defining availability windows — is a separate product surface and a separate pitch.
+      </li>
+      <li>
+        <strong>Practitioner vacation and leave tracking</strong>
+        Availability windows are set by the practitioner as a regular schedule. Exceptions, leave, and vacation blocking are out of scope and would need their own pitch if added to the collision detection layer.
+      </li>
+      <li>
+        <strong>Password-based authentication</strong>
+        Magic link only. No account creation, no password storage, no reset flows.
+      </li>
+      <li>
+        <strong>SMS notifications</strong>
+        Email is the only notification channel in this cycle.
+      </li>
+      <li>
+        <strong>Calendar integration</strong>
+        No iCal export, no Google or Outlook sync.
+      </li>
+    </ul>
+  </section>
+</div>
