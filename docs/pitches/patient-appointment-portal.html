@@ -438,6 +438,7 @@
         <div class="appetite-tier-items">
           <ul class="appetite-list">
             <li>Everything in Narrow</li>
+            <li class="additive">Limited practitioner portal for configuring availability windows</li>
             <li class="additive">Practitioner sets availability windows for each appointment type</li>
             <li class="additive">Patient proposes a new time from within those windows</li>
             <li class="additive">Practitioner accepts or counter-proposes — loop continues until agreed</li>
@@ -455,6 +456,7 @@
           <ul class="appetite-list">
             <li>Everything in Standard</li>
             <li class="additive">Collision detection — proposed times are validated against existing booked appointments</li>
+            <li class="additive">Cancellation policy configuration in the practitioner portal</li>
             <li class="additive">Per-practice configurable cancellation policy: custom notice windows and penalty rules</li>
             <li class="additive">Prepaid vs. pay-at-time distinction — different penalty logic per payment type</li>
             <li class="additive">Richer appointment history with full status timeline</li>
@@ -523,7 +525,7 @@
         <span class="element-num">07</span>
         <div class="element-content">
           <p class="element-title">Backward-compatible UUID links</p>
-          <p class="element-desc">Existing UUID slug links embedded in confirmation emails continue to resolve, presenting a read-only appointment view without requiring portal authentication. They are not developed further as an auth strategy; the portal replaces them as the primary access path going forward.</p>
+          <p class="element-desc">Existing UUID slug links embedded in confirmation emails continue to resolve, but now redirect to the magic link login prompt rather than presenting an unauthenticated view. Possession of a link alone is no longer a sufficient credential — hardening this is a primary goal of the work. Once authenticated, the patient lands on their portal with the relevant appointment in context.</p>
         </div>
       </div>
 
@@ -532,6 +534,15 @@
         <div class="element-content">
           <p class="element-title">Duplicate notification fix</p>
           <p class="element-desc">The <code>after_save</code> status-change callback is guarded against firing on record creation. Confirmation on create and status-change notifications on subsequent saves are cleanly separated. This fix ships regardless of appetite tier.</p>
+        </div>
+      </div>
+
+      <div class="element">
+        <span class="element-num">09</span>
+        <div class="element-content">
+          <p class="element-title">Limited practitioner portal</p>
+          <p class="element-tag">Standard &amp; Fuller</p>
+          <p class="element-desc">Practitioners need a surface to configure the inputs that drive patient-facing scheduling: availability windows at the Standard tier, and cancellation policy at Fuller. This is a minimal, task-focused interface — not a full practice management dashboard. Practitioners log in and see only the configuration controls relevant to their context. Full appointment management remains in the existing admin interface.</p>
         </div>
       </div>
     </div>
@@ -555,8 +566,8 @@
         Cancellation rules can grow into a full policy engine. Hold to two levers: one configurable notice window in hours and one of two penalty types — no penalty, or deposit forfeit. Nothing beyond that in this cycle.
       </li>
       <li>
-        <strong>UUID link authentication</strong>
-        Avoid building a flow that auto-authenticates a patient via their UUID link. Either show a read-only unauthenticated view — the current behaviour — or redirect to the magic link login prompt. Do not conflate the two access paths.
+        <strong>UUID link redirect scope</strong>
+        The link resolves and redirects to the magic link login prompt — it grants no access or preview in transit. Resist adding a "preview mode" for unauthenticated UUID visitors, or pre-populating the magic link form with the patient's email derived from the UUID. Keep the redirect dumb: URL resolves, magic link flow begins, nothing more.
       </li>
       <li>
         <strong>The <code>cancelled_by</code> actor list</strong>
@@ -577,10 +588,6 @@
       <li>
         <strong>Automatic Stripe refund processing</strong>
         Refund amounts are calculated and flagged; disbursement is performed manually by the practice. Payment automation is deferred to a future cycle.
-      </li>
-      <li>
-        <strong>Practitioner-facing portal</strong>
-        Managing cancellations and schedules from the practitioner side — beyond recording <code>cancelled_by</code> and defining availability windows — is a separate product surface and a separate pitch.
       </li>
       <li>
         <strong>Practitioner vacation and leave tracking</strong>
